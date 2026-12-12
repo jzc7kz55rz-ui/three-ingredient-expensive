@@ -4,7 +4,6 @@ ENTRY = "Blister cherry tomatoes in brown butter, spoon over torn mozzarella, an
 MAX_CHARS = 160  # the gate accepts 1..160 characters
 
 
-
 def entry_text():
     text = ENTRY.strip()
     assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
