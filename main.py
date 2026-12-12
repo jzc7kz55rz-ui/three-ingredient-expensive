@@ -1,25 +1,26 @@
-import os
+"""Serve one three-ingredient recipe that tastes expensive."""
 
-ENTRY = "Blister cherry tomatoes in brown butter, spoon over torn mozzarella, and wait 60 seconds before eating — cheap ingredients, expensive silence."
-MAX_CHARS = 160  # the gate accepts 1..160 characters
+from pathlib import Path
+
+RECIPE = "Blister cherry tomatoes in brown butter, spoon over torn mozzarella, and wait 60 seconds before eating — cheap ingredients, expensive silence."
+LIMIT = 160
 
 
-def entry_text():
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
+def checked_recipe():
+    text = RECIPE.strip()
+    if not 1 <= len(text) <= LIMIT:
+        raise ValueError("recipe must fit the gate")
     return text
 
 
-def main():
-    out_dir = "/output"
+def serve():
+    plate = Path("/output/entry.txt")
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        plate.parent.mkdir(parents=True, exist_ok=True)
     except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry_text())
+        plate = Path("entry.txt")
+    plate.write_text(checked_recipe(), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    serve()
